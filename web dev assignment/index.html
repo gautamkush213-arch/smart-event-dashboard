@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Event Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1b5e20, #4caf50);
+      padding: 30px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: #0d3b12;
+      margin-bottom: 28px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #2e7d32;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 12px;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #c8e6c9;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #2e7d32;
+      outline: none;
+    }
+
+    textarea { 
+      min-height: 80px; 
+      resize: vertical; 
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg, #2e7d32, #43a047);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #btn-add {
+      display: block;
+      width: 100%;
+      margin-top: 18px;
+      font-size: 1rem;
+      padding: 11px;
+    }
+
+    .top-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .event-card {
+      background: #e8f5e9;
+      border: 1.5px solid #a5d6a7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .event-card .card-title { 
+      font-weight: 700; 
+      font-size: 1rem; 
+      margin-bottom: 4px; 
+    }
+
+    .event-card .card-date  { 
+      font-size: 0.82rem; 
+      color: #2e7d32; 
+      margin-bottom: 6px; 
+    }
+
+    .event-card .card-cat   {
+      display: inline-block;
+      background: #2e7d32;
+      color: #fff;
+      font-size: 0.75rem;
+      border-radius: 20px;
+      padding: 2px 10px;
+      margin-bottom: 6px;
+    }
+
+    .event-card .card-desc  { 
+      font-size: 0.85rem; 
+      color: #444; 
+    }
+
+    .btn-delete {
+      position: absolute;
+      top: 10px; 
+      right: 10px;
+      background: #c62828;
+      border-radius: 50%;
+      width: 22px; 
+      height: 22px;
+      font-size: 0.8rem;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      padding: 0;
+    }
+
+    #no-msg { 
+      color: #777; 
+      text-align: center; 
+      margin-top: 30px; 
+    }
+
+    .dom-card { 
+      max-width: 1100px; 
+      margin: 0 auto; 
+    }
+
+    .demo-box {
+      border: 1.5px solid #c8e6c9;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #f1f8e9;
+    }
+
+    .demo-box p { 
+      font-size: 0.88rem; 
+      color: #444; 
+      margin-bottom: 6px; 
+    }
+
+    #key-display { 
+      color: #2e7d32; 
+      font-weight: 700; 
+      margin-top: 10px; 
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🌿 Smart Event Dashboard</h1>
+
+  <div class="main-grid">
+
+    <!-- LEFT: Form -->
+    <div class="card">
+      <h2>Add New Event</h2>
+
+      <label>Event Title:</label>
+      <input type="text" id="title" />
+
+      <label>Event Date:</label>
+      <input type="date" id="date" />
+
+      <label>Category:</label>
+      <select id="category">
+        <option>Conference</option>
+        <option>Workshop</option>
+        <option>Webinar</option>
+        <option>Meetup</option>
+        <option>Hackathon</option>
+        <option>Other</option>
+      </select>
+
+      <label>Description:</label>
+      <textarea id="desc"></textarea>
+
+      <button id="btn-add">Add Event</button>
+    </div>
+
+    <!-- RIGHT: Events List -->
+    <div class="card">
+      <h2>My Events</h2>
+
+      <div class="top-btns">
+        <button id="btn-clear">Clear All Events</button>
+        <button id="btn-sample">Add Sample Events</button>
+      </div>
+
+      <div id="events-box">
+        <p id="no-msg">No events yet. Add your first event!</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DOM Demo -->
+  <div class="card dom-card">
+    <h2>DOM Manipulation Demo</h2>
+    <div class="demo-box">
+      <p><strong>innerText vs innerHTML vs textContent</strong></p>
+      <p id="key-display">You Pressed: <span id="key-value"></span></p>
+    </div>
+  </div>
+
+  <script>
+
+    const titleInput    = document.getElementById('title');
+    const dateInput     = document.getElementById('date');
+    const categoryInput = document.getElementById('category');
+    const descInput     = document.getElementById('desc');
+    const eventsBox     = document.getElementById('events-box');
+    const noMsg         = document.getElementById('no-msg');
+    const keyValue      = document.getElementById('key-value');
+
+    let events = [];
+
+    document.getElementById('btn-add').addEventListener('click', () => {
+
+      const title = titleInput.value.trim();
+      const date  = dateInput.value;
+      const cat   = categoryInput.value;
+      const desc  = descInput.value.trim();
+
+      if (title === '') {
+        alert('Please enter an event title.');
+        return;
+      }
+
+      events.push({ title, date, category: cat, description: desc });
+
+      titleInput.value = '';
+      dateInput.value  = '';
+      descInput.value  = '';
+      categoryInput.selectedIndex = 0;
+
+      showEvents();
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      events = [];
+      showEvents();
+    });
+
+    document.getElementById('btn-sample').addEventListener('click', () => {
+      events = [
+        { title: 'Green Summit', date: '2026-03-24', category: 'Conference', description: 'Eco innovation talks.' },
+        { title: 'Tech Webinar', date: '2026-04-10', category: 'Webinar', description: 'Join us for cutting-edge talks.' },
+        { title: 'JS Hackathon', date: '2026-05-01', category: 'Hackathon', description: 'Build something in 24 hrs.' }
+      ];
+      showEvents();
+    });
+
+    function showEvents() {
+
+      eventsBox.querySelectorAll('.event-card').forEach(card => card.remove());
+
+      if (events.length === 0) {
+        noMsg.style.display = 'block';
+        return;
+      }
+
+      noMsg.style.display = 'none';
+
+      events.forEach((ev, i) => {
+
+        const card = document.createElement('div');
+        card.className = 'event-card';
+
+        card.innerHTML =
+          '<button class="btn-delete" data-index="' + i + '">✕</button>' +
+          '<div class="card-title">' + ev.title + '</div>' +
+          '<div class="card-date">📅 ' + (ev.date || 'No date') + '</div>' +
+          '<span class="card-cat">' + ev.category + '</span>' +
+          '<div class="card-desc">' + ev.description + '</div>';
+
+        eventsBox.appendChild(card);
+      });
+    }
+
+    eventsBox.addEventListener('click', (e) => {
+
+      if (e.target.className === 'btn-delete') {
+        const index = e.target.getAttribute('data-index');
+        events.splice(index, 1);
+        showEvents();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      keyValue.textContent = e.key;
+    });
+
+  </script>
+
+</body>
+</html>
